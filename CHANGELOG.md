@@ -3,6 +3,16 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/);
 versionado SemVer. La versión del entorno vive en el archivo `VERSION`.
 
+## [2027-A.0] - 2026-12-02
+
+### Corregido
+
+- **package-env**: verificar existencia de /var/cache/pacman/pkg antes de limpiar (`780e488`)
+
+### Documentación
+
+- aclarar que la imagen de compiladores es un complemento de la base (`7efde4f`)
+
 ## [Sin publicar]
 
 ## [1.2.1] - 2026-11-20
