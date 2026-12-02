@@ -230,6 +230,10 @@ try {
     $script:down = @("https://mirror.ufro.cl/msys2")
     function Invoke-WebRequest { param([string]$Uri, [string]$Method, [switch]$UseBasicParsing, [int]$TimeoutSec)
         foreach ($d in $script:down) { if ($Uri.StartsWith($d)) { throw "timeout simulado" } }
+        if ($Uri.StartsWith("https://mirror.ufro.cl")) { Start-Sleep -Milliseconds 1 }
+        elseif ($Uri.StartsWith("https://mirrors.utexas.edu")) { Start-Sleep -Milliseconds 10 }
+        elseif ($Uri.StartsWith("https://repo.msys2.org")) { Start-Sleep -Milliseconds 35 }
+        else { Start-Sleep -Milliseconds 60 }
         return $null
     }
     $chosen = Select-PacmanMirrorByLatency -MsysDir $msysFake
